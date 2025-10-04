@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dev. Heights | Portfolio</title>
+    <style>
+        /* Import Font dari Google Fonts (Mirip dengan Desain) */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        /* Variabel Warna & Pengaturan Dasar */
+        :root {
+            --sidebar-bg: #0d0d0d;
+            --main-bg: #ffffff;
+            --text-color: #1a1a1a;
+            --text-light: #888;
+            --border-color: #eaeaea;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex; /* Kunci utama untuk layout sidebar + konten */
+            background-color: var(--main-bg);
+            color: var(--text-color);
+        }
+
+        /* --- KIRI: Sidebar Navigasi --- */
+        #sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background-color: var(--sidebar-bg);
+            color: white;
+            padding: 40px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            z-index: 100; /* Agar sidebar selalu di atas */
+        }
+
+        #sidebar .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 60px;
+        }
+
+        #sidebar nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        #sidebar nav li {
+            margin-bottom: 25px;
+        }
+
+        #sidebar nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        #sidebar nav a:hover,
+        #sidebar nav a.active {
+            color: white;
+        }
+
+        /* --- KANAN: Konten Utama --- */
+        #main-content {
+            margin-left: 250px; /* Lebar yang sama dengan sidebar */
+            width: calc(100% - 250px);
+            padding: 60px 80px;
+            box-sizing: border-box;
+        }
+
+        section {
+            margin-bottom: 120px;
+            /* Kode untuk animasi fade-in */
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h1, h2 {
+            font-size: 3.5rem;
+            font-weight: 600;
+            margin: 0 0 20px 0;
+            line-height: 1.2;
+        }
+        
+        p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-light);
+            max-width: 600px;
+        }
+
+        .link-arrow {
+            display: inline-block;
+            margin-top: 20px;
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+
+        .link-arrow:hover {
+            transform: translateX(5px);
+        }
+
+        /* --- Bagian Portofolio (Sebelumnya Projects) --- */
+        /* Perubahan nama ID: #projects -> #portfolio */
+        #portfolio h2 {
+            margin-bottom: 20px;
+        }
+
+        /* KODE BARU: Tombol Filter */
+        .portfolio-filters {
+            margin-bottom: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .filter-btn {
+            background: none;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 8px 20px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .filter-btn:hover {
+            background-color: var(--border-color);
+        }
+        .filter-btn.active {
+            background-color: var(--text-color);
+            color: white;
+            border-color: var(--text-color);
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: 250px;
+            gap: 20px;
+        }
+
+        .project-item {
+            overflow: hidden;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.3s ease; /* Tambahan transisi */
+        }
+
+        .project-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        
+        .project-item:hover {
+            transform: translateY(-5px); /* Efek hover yang lebih baik */
+        }
+        .project-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .project-item.wide { grid-column: span 2; }
+        .project-item.tall { grid-row: span 2; }
+        .project-item.large { grid-column: span 2; grid-row: span 2; }
+
+        /* --- Bagian Kontak (Contacts) & Form --- */
+        .contact-form { margin-top: 40px; max-width: 700px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 500; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 5px; font-family: 'Inter', sans-serif; font-size: 1rem; box-sizing: border-box;
+        }
+        .submit-button {
+            display: inline-block; padding: 12px 25px; background-color: var(--text-color); color: white; border: none; border-radius: 5px; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 1rem; transition: background-color 0.3s;
+        }
+        .submit-button:hover { background-color: #333; }
+        
+        /* --- KODE CSS UNTUK MODAL (Tidak Berubah) --- */
+        .modal {
+            display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.7); opacity: 0; transition: opacity 0.3s ease;
+        }
+        .modal-content {
+            background-color: #fff; margin: 10% auto; padding: 40px; border-radius: 8px; max-width: 700px; position: relative; transform: translateY(-50px); transition: transform 0.3s ease;
+        }
+        .modal.show { display: block; opacity: 1; }
+        .modal.show .modal-content { transform: translateY(0); }
+        .close-button {
+            color: #aaa; position: absolute; top: 15px; right: 25px; font-size: 28px; font-weight: bold; cursor: pointer;
+        }
+        .close-button:hover { color: #000; }
+        #modal-img { width: 100%; border-radius: 8px; margin-bottom: 20px; }
+        #modal-title { color: var(--text-color); margin-bottom: 10px;}
+        #modal-description { font-size: 1rem; max-width: 100%;}
+
+        /* Responsif untuk layar kecil */
+        @media (max-width: 1024px) {
+            body { flex-direction: column; }
+            #sidebar {
+                position: relative; width: 100%; height: auto; flex-direction: row; justify-content: space-between; align-items: center; padding: 20px;
+            }
+            #sidebar .logo { margin-bottom: 0; }
+            #sidebar nav ul { display: flex; }
+            #sidebar nav li { margin: 0 10px; }
+            #main-content { margin-left: 0; width: 100%; padding: 40px; }
+            h1, h2 { font-size: 2.5rem; }
+            .project-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .project-grid { grid-template-columns: 1fr; }
+            .project-item.wide, .project-item.tall, .project-item.large { grid-column: span 1; grid-row: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <aside id="sidebar">
+        <div>
+            <div class="logo">Hepta.</div>
+            <nav>
+                <ul>
+                    <li><a href="#home" class="active">Main</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#contacts">Contacts</a></li>
+                </ul>
+            </nav>
+        </div>
+    </aside>
+
+    <main id="main-content">
+
+        <section id="home">
+            <h1>Dev. Heights.</h1>
+            <p>Young passionate web developer with 2+ years of experience in building beautiful and functional websites.</p>
+            <a href="#portfolio" class="link-arrow">View Portfolio →</a>
+        </section>
+
+        <section id="about">
+            <h2>Elegant Design.</h2>
+            <p>My goal is to create web experiences that are not only visually appealing but also user-friendly and accessible. I believe that good design is about solving problems effectively.</p>
+        </section>
+
+        <section id="portfolio">
+            <h2>Portfolio.</h2>
+            <div class="portfolio-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="web">Web Design</button>
+                <button class="filter-btn" data-filter="branding">Branding</button>
+                <button class="filter-btn" data-filter="app">Mobile App</button>
+            </div>
+            
+            <div class="project-grid">
+                <div class="project-item large" data-id="project1" data-category="web">
+                    <img src="https://images.unsplash.com/photo-1522199755839-a2bacb67c546?q=80&w=2072" alt="Proyek 1">
+                </div>
+                <div class="project-item" data-id="project2" data-category="web">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=2072" alt="Proyek 2">
+                </div>
+                <div class="project-item" data-id="project3" data-category="app">
+                    <img src="https://images.unsplash.com/photo-1555774698-0b77e0abfe79?q=80&w=2070" alt="Proyek 3">
+                </div>
+                <div class="project-item wide" data-id="project4" data-category="branding">
+                    <img src="https://images.unsplash.com/photo-15812_91518857-4e27b48ff24e?q=80&w=2070" alt="Proyek 4">
+                </div>
+                <div class="project-item" data-id="project5" data-category="web">
+                    <img src="https://images.unsplash.com/photo-1487017159836-4e23ece2e4cf?q=80&w=2071" alt="Proyek 5">
+                </div>
+            </div>
+            <a href="#" class="link-arrow">View More →</a>
+        </section>
+
+        <section id="contacts">
+            <h2>Let's Collaborate.</h2>
+            <p>Punya ide menarik? Saya siap mendengarkan. Kirim pesan melalui formulir di bawah ini.</p>
+            <form action="https://formspree.io/f/your_form_id" method="POST" class="contact-form">
+                <div class="form-group">
+                    <label for="name">Nama Anda</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Anda</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Pesan Anda</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="submit-button">Kirim Pesan →</button>
+            </form>
+        </section>
+
+    </main>
+
+    <div id="project-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <img id="modal-img" src="" alt="Gambar Proyek Detail">
+            <h3 id="modal-title">Nama Proyek</h3>
+            <p id="modal-description">Deskripsi detail tentang proyek ini.</p>
+            <a id="modal-link" href="#" class="link-arrow" target="_blank">Kunjungi Situs →</a>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- FUNGSI MODAL PROYEK ---
+            // KODE BARU: Properti 'category' ditambahkan di setiap proyek
+            const projectsData = {
+                'project1': {
+                    title: 'Website E-commerce Kopi',
+                    description: 'Sebuah platform e-commerce modern yang dibangun dengan React dan Node.js untuk menjual biji kopi spesialti. Fitur termasuk manajemen inventaris, pembayaran online, dan dasbor admin.',
+                    imageUrl: 'https://images.unsplash.com/photo-1522199755839-a2bacb67c546?q=80&w=2072',
+                    liveLink: '#',
+                    category: 'web'
+                },
+                'project2': {
+                    title: 'Aplikasi Dashboard Analitik',
+                    description: 'Dashboard interaktif untuk visualisasi data penjualan. Menggunakan D3.js untuk grafik dan chart yang dinamis dan informatif.',
+                    imageUrl: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=2072',
+                    liveLink: '#',
+                    category: 'web'
+                },
+                'project3': {
+                    title: 'Desain UI/UX Aplikasi Mobile',
+                    description: 'Proses desain lengkap untuk aplikasi mobile kesehatan, mulai dari wireframing, prototyping di Figma, hingga user testing.',
+                    imageUrl: 'https://images.unsplash.com/photo-1555774698-0b77e0abfe79?q=80&w=2070',
+                    liveLink: '#',
+                    category: 'app'
+                },
+                'project4': {
+                    title: 'Branding & Identitas Visual',
+                    description: 'Membangun identitas visual untuk sebuah startup teknologi, mencakup desain logo, palet warna, dan panduan gaya.',
+                    imageUrl: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?q=80&w=2070',
+                    liveLink: '#',
+                    category: 'branding'
+                },
+                'project5': {
+                    title: 'Blog Pribadi dengan CMS',
+                    description: 'Sebuah blog yang dibangun di atas platform CMS seperti WordPress atau Ghost, dengan tema yang dibuat khusus dari awal.',
+                    imageUrl: 'https://images.unsplash.com/photo-1487017159836-4e23ece2e4cf?q=80&w=2071',
+                    liveLink: '#',
+                    category: 'web'
+                }
+            };
+            
+            const projectItems = document.querySelectorAll('.project-item');
+            const modal = document.getElementById('project-modal');
+            const closeBtn = document.querySelector('.close-button');
+
+            projectItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const projectId = item.getAttribute('data-id');
+                    const data = projectsData[projectId];
+                    if (data) {
+                        document.getElementById('modal-img').src = data.imageUrl;
+                        document.getElementById('modal-title').innerText = data.title;
+                        document.getElementById('modal-description').innerText = data.description;
+                        document.getElementById('modal-link').href = data.liveLink;
+                        modal.classList.add('show');
+                    }
+                });
+            });
+
+            const closeModal = () => modal.classList.remove('show');
+            closeBtn.addEventListener('click', closeModal);
+            window.addEventListener('click', (event) => {
+                if (event.target == modal) closeModal();
+            });
+
+            // --- KODE BARU DITAMBAHKAN: FUNGSI FILTER PORTFOLIO ---
+            const filterButtons = document.querySelectorAll('.filter-btn');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // 1. Atur tombol mana yang aktif
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+
+                    // 2. Dapatkan kategori filter
+                    const filterCategory = button.getAttribute('data-filter');
+
+                    // 3. Tampilkan/sembunyikan item proyek
+                    projectItems.forEach(item => {
+                        const itemCategory = item.getAttribute('data-category');
+                        if (filterCategory === 'all' || filterCategory === itemCategory) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+
+            // --- FUNGSI ANIMASI FADE-IN SAAT SCROLL (Tidak Berubah) ---
+            const sections = document.querySelectorAll('section');
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            }, {
+                threshold: 0.1
+            });
+            sections.forEach(section => observer.observe(section));
+
+        });
+    </script>
+
+</body>
+</html>
